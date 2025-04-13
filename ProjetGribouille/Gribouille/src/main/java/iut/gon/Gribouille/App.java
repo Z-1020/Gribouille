@@ -38,9 +38,10 @@ public class App extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
         return fxmlLoader.load();
     }
+    public void extraitID(Scene scene) {
+    	Canvas dessin = (Canvas) scene.lookup("Canvas");
+    }
     
-    Canvas dessin = (Canvas) scene.lookup("Canvas");
-
     public static void main(String[] args) {
         launch();
     }
