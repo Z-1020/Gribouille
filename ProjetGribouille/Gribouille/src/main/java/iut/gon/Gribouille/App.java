@@ -12,7 +12,8 @@ import java.io.IOException;
  * JavaFX App
  */
 public class App extends Application {
-
+	private double prevX;
+	private double prevY;
     private static Scene scene;
 
     @Override
