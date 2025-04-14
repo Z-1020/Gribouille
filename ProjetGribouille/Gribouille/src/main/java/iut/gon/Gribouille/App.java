@@ -5,6 +5,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -16,10 +18,14 @@ public class App extends Application {
 	private double prevX;
 	private double prevY;
     private static Scene scene;
+    private Canvas dessin;
 
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("CadreGribouille"), 640, 480);
+        extraitIDs(scene);
+        recupererXetY();
+        dessiner();
         stage.setScene(scene);
         stage.show();
         stage.setOnCloseRequest( event-> {
@@ -28,6 +34,23 @@ public class App extends Application {
         		event.consume();
         	}
         });
+        
+    }
+    
+    
+    public void recupererXetY() {
+    	dessin.addEventHandler(MouseEvent.MOUSE_PRESSED , event ->{
+    		prevX = event.getX();
+    		prevY = event.getY();
+    	});
+    	
+    }
+    
+    public void dessiner() {
+    	dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED , event ->{
+    		dessin.getGraphicsContext2D().strokeLine(prevX, prevY, event.getX(), event.getY());
+    		recupererXetY();
+		});
     }
 
     static void setRoot(String fxml) throws IOException {
@@ -38,8 +61,8 @@ public class App extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
         return fxmlLoader.load();
     }
-    public void extraitID(Scene scene) {
-    	Canvas dessin = (Canvas) scene.lookup("Canvas");
+    public void extraitIDs(Scene scene) {
+    	dessin = (Canvas) scene.lookup("Canvas");
     }
     
     public static void main(String[] args) {
