@@ -49,7 +49,8 @@ public class App extends Application {
     public void dessiner() {
     	dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED , event ->{
     		dessin.getGraphicsContext2D().strokeLine(prevX, prevY, event.getX(), event.getY());
-    		recupererXetY();
+    		prevX = event.getX();
+    		prevY = event.getY();
 		});
     }
 
