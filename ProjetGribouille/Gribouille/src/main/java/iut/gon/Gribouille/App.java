@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -19,14 +20,18 @@ public class App extends Application {
 	private double prevY;
     private static Scene scene;
     private Canvas dessin;
+    private Pane pane;
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("CadreGribouille"), 640, 480);
+    	
+    	FXMLLoader loader = new FXMLLoader(CadreGribouilleController.class.getResource("CadreGribouille.fxml"));
+        scene = new Scene(loader.load());
         extraitIDs(scene);
         recupererXetY();
         dessiner();
         stage.setScene(scene);
+        CadreGribouilleController cgc = loader.getController();
         stage.show();
         stage.setOnCloseRequest( event-> {
         	Dialogues d = new Dialogues();
@@ -64,6 +69,8 @@ public class App extends Application {
     }
     public void extraitIDs(Scene scene) {
     	dessin = (Canvas) scene.lookup("Canvas");
+    	
+    	
     }
     
     public static void main(String[] args) {
