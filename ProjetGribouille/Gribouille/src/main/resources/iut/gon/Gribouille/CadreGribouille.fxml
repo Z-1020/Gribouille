@@ -20,7 +20,8 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="574.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.Gribouille.CadreGribouilleController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="574.0" prefWidth="600.0"
+ xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.Gribouille.CadreGribouilleController">
    <top>
       <MenuBar BorderPane.alignment="CENTER">
          <menus>
@@ -71,21 +72,21 @@
    <right>
       <VBox prefHeight="50.0" prefWidth="135.0" style="-fx-background-color: #AAAAAA;" BorderPane.alignment="CENTER">
          <children>
-            <ColorPicker prefHeight="23.0" fx:id= "colorPicker" >
+            <ColorPicker fx:id="colorPicker" prefHeight="23.0">
                <VBox.margin>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </VBox.margin>
             </ColorPicker>
             <TilePane hgap="5.0" prefHeight="150.0" prefWidth="145.0" vgap="5.0">
                <children>
-                  <Rectangle arcHeight="1.0" arcWidth="1.0" fill="#ff281f" height="60.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="5.0" width="60.0" fx:id="rectangle"/>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1fff35" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" fx:id="rectangle"/>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#391fff" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" fx:id="rectangle" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1ffdff" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" fx:id="rectangle" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ff1ff0" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" fx:id="rectangle"/>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fcf700" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" fx:id="rectangle"/>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" fx:id="rectangle"/>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" fx:id="rectangle"/>
+                  <Rectangle fx:id="rectangle" arcHeight="1.0" arcWidth="1.0" fill="#ff281f" height="60.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="5.0" width="60.0" />
+                  <Rectangle fx:id="rectangle" arcHeight="5.0" arcWidth="5.0" fill="#1fff35" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" />
+                  <Rectangle fx:id="rectangle" arcHeight="5.0" arcWidth="5.0" fill="#391fff" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" />
+                  <Rectangle fx:id="rectangle" arcHeight="5.0" arcWidth="5.0" fill="#1ffdff" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" />
+                  <Rectangle fx:id="rectangle" arcHeight="5.0" arcWidth="5.0" fill="#ff1ff0" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" />
+                  <Rectangle fx:id="rectangle" arcHeight="5.0" arcWidth="5.0" fill="#fcf700" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" />
+                  <Rectangle fx:id="rectangle" arcHeight="5.0" arcWidth="5.0" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" />
+                  <Rectangle fx:id="rectangle" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="60.0" stroke="BLACK" strokeType="INSIDE" width="60.0" />
                </children>
                <VBox.margin>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -110,13 +111,13 @@
          <children>
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Label text="X: 0" fx:id="labelX"/>
+                  <Label fx:id="labelX" text="X: 0" />
                </children>
             </HBox>
-            <Label text="Y: 0" GridPane.columnIndex="1" fx:id="labelY"/>
+            <Label fx:id="labelY" text="Y: 0" GridPane.columnIndex="1" />
             <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2">
                <children>
-                  <Label text="Epaisseur: 3" fx:id="labelEpaisseur"/>
+                  <Label fx:id="labelEpaisseur" text="Epaisseur: 3" />
                </children>
             </HBox>
             <Label text="Outil" GridPane.columnIndex="4" />
@@ -125,9 +126,9 @@
       </GridPane>
    </bottom>
    <center>
-      <Pane prefHeight="500.0" prefWidth="500.0" BorderPane.alignment="CENTER" fx:id="pane" >
+      <Pane fx:id="pane" BorderPane.alignment="CENTER">
          <children>
-            <Canvas height="500.0" width="500.0" fx:id="canvas" />
+            <Canvas fx:id="canvas" height="500.0" width="500.0" />
          </children>
       </Pane>
    </center>
