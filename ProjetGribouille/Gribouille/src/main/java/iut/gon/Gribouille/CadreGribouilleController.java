@@ -28,6 +28,7 @@ public class CadreGribouilleController {
 	    public void initializable(URL url,ResourceBundle ressourceBundle) {
 	    	canvas.widthProperty().bind(pane.widthProperty());
 	    	canvas.heightProperty().bind( pane.heightProperty());
+	    
 
 	    }
 	    
