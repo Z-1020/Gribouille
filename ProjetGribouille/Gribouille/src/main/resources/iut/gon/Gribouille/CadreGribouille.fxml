@@ -128,7 +128,7 @@
    <center>
       <Pane fx:id="pane" BorderPane.alignment="CENTER">
          <children>
-            <Canvas fx:id="canvas" height="500.0" width="500.0" />
+            <Canvas fx:id="canvas" height="500.0" width="500.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged"/>
          </children>
       </Pane>
    </center>

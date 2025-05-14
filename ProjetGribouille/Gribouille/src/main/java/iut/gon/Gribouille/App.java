@@ -27,11 +27,8 @@ public class App extends Application {
     	
     	FXMLLoader loader = new FXMLLoader(CadreGribouilleController.class.getResource("CadreGribouille.fxml"));
         scene = new Scene(loader.load());
-        extraitIDs(scene);
-        recupererXetY();
-        dessiner();
-        stage.setScene(scene);
         CadreGribouilleController cgc = loader.getController();
+        stage.setScene(scene);
         stage.show();
         stage.setOnCloseRequest( event-> {
         	Dialogues d = new Dialogues();
