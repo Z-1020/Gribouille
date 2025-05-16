@@ -3,6 +3,7 @@ import java.net.URL;
 
 import java.util.ResourceBundle;
 
+import iut.gon.Gribouille.modele.Dessin;
 import javafx.beans.binding.DoubleExpression;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.value.ChangeListener;
@@ -27,6 +28,12 @@ public class CadreGribouilleController implements Initializable {
 
 	    @FXML
 	    private Canvas canvas;
+	    
+	     private Dessin dessin;
+	    
+	    public CadreGribouilleController(Dessin dessin) {
+	    	this.dessin = dessin;
+	    }
 
 		@Override
 		public void initialize(URL location, ResourceBundle resources) {
