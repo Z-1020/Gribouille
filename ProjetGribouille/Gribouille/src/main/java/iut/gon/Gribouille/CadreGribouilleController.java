@@ -4,6 +4,9 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import iut.gon.Gribouille.modele.Dessin;
+import iut.gon.Gribouille.modele.Figure;
+import iut.gon.Gribouille.modele.Point;
+import iut.gon.Gribouille.modele.Trace;
 import javafx.beans.binding.DoubleExpression;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.value.ChangeListener;
@@ -37,20 +40,42 @@ public class CadreGribouilleController implements Initializable {
 
 		@Override
 		public void initialize(URL location, ResourceBundle resources) {
-			System.out.println("controlleur");
 	    	canvas.widthProperty().bind(pane.widthProperty());
-	    	canvas.heightProperty().bind( pane.heightProperty());			
+	    	canvas.heightProperty().bind( pane.heightProperty());
+	    	
+	    	canvas.heightProperty().addListener((obs, nouvelle, ancienne) ->{
+	    		for(Figure figure: dessin.getFigures()) {
+	    			for(Point point: figure.getPoints()) {
+	    			canvas.getGraphicsContext2D().strokeLine(point.getX(), point.getY(), point.getX() , point.getY());
+	    			}
+	
+	    		}
+	    	});
+	    	canvas.widthProperty().addListener((obs, nouvelle, ancienne) ->{
+	    		for(Figure figure: dessin.getFigures()) {
+	    			for(Point point: figure.getPoints()) {
+	    			canvas.getGraphicsContext2D().strokeLine(point.getX(), point.getY(), point.getX(), point.getY());
+	    			}
+	
+	    		}
+	    	});
 		}
 		
 		public void onMousePressed(MouseEvent event) {
     		prevX = event.getX();
     		prevY = event.getY();
+    		Trace trace = new Trace(10, "black", prevX, prevY);
+    		
 		}
 		
 		public void onMouseDragged(MouseEvent event) {
 			canvas.getGraphicsContext2D().strokeLine(prevX, prevY, event.getX(), event.getY());
     		prevX = event.getX();
     		prevY = event.getY();
+    		Trace trace = new Trace(0, "black", event.getX(),  event.getY());
+    		trace.addPoint(prevX, prevY);
+    		dessin.addFigure(trace);
+    		
 		}
 	    
 	}
