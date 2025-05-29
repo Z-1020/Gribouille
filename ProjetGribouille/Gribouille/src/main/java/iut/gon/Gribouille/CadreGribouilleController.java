@@ -22,12 +22,17 @@ import javafx.scene.shape.Rectangle;
 
 public class CadreGribouilleController implements Initializable {
 
-		private double prevX;
-		private double prevY;
+		private SimpleDoubleProperty prevX = new SimpleDoubleProperty();
+		private SimpleDoubleProperty prevY = new SimpleDoubleProperty();
 	
 		
 	    @FXML
 	    private Pane pane;
+	   
+	    @FXML
+	    private Label labelY;
+	    @FXML
+	    private Label labelX;
 
 	    @FXML
 	    private Canvas canvas;
@@ -60,26 +65,29 @@ public class CadreGribouilleController implements Initializable {
 	    			
 	    			}
 	    	});
+	    	
+	    	labelY.textProperty().bind(prevY.asString());
+	    	labelX.textProperty().bind(prevY.asString());
 		}
 		
 		public void onMousePressed(MouseEvent event) {
-    		prevX = event.getX();
-    		prevY = event.getY();
-    		Trace trace = new Trace(10, "black", prevX, prevY);
-    		trace.addPoint(prevX, prevY);
+    		prevX.setValue(event.getX()); 
+    		prevY.setValue(event.getY());
+    		Trace trace = new Trace(10, "black", prevX.doubleValue(), prevY.doubleValue());
+    		trace.addPoint(prevX.get(), prevY.get());
     		dessin.addFigure(trace);
     		
 		}
 		
 		public void onMouseDragged(MouseEvent event) {
-    		Point point = new Point(prevX, prevY);
-			Trace trace = new Trace(0, "black", prevX,  prevY);
-			canvas.getGraphicsContext2D().strokeLine(prevX, prevY, event.getX(), event.getY());
-    		prevX = event.getX();
-    		prevY = event.getY();
+			
+    		Point point = new Point(prevX.getValue(), prevY.getValue());
+			Trace trace = new Trace(0, "black", prevX.getValue(),  prevY.getValue());
+			canvas.getGraphicsContext2D().strokeLine(prevX.doubleValue(), prevY.doubleValue(), event.getX(), event.getY());
+			System.out.println(prevY.doubleValue());
+    		prevX.setValue(event.getX());
+    		prevY.setValue(event.getY());
     		Point point2 = new Point(event.getX(), event.getY());
-    		System.out.println(point.getX() + " " +point.getY() );
-    		System.out.println(point2.getX() + " " +point2.getY() );
     		trace.addPoint(point);
     		trace.addPoint(point2);
     		dessin.addFigure(trace);
