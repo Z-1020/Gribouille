@@ -33,6 +33,7 @@ public class App extends Application {
     	loader.setController(cgc);
         scene = new Scene(loader.load());
         stage.setScene(scene);
+        stage.titleProperty().bind(dessin.nomDuFichierProperty());
         stage.show();
         stage.setOnCloseRequest( event-> {
         	Dialogues d = new Dialogues();
