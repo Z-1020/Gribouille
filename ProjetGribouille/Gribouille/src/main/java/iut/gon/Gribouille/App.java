@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+import iut.gon.Gribouille.controleurs.Controleur;
 import iut.gon.Gribouille.modele.Dessin;
 
 /**
@@ -28,11 +29,11 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
     	
     	Dessin dessin = new Dessin();
-    	FXMLLoader loader = new FXMLLoader(CadreGribouilleController.class.getResource("CadreGribouille.fxml"));
-    	CadreGribouilleController cgc = new CadreGribouilleController(dessin);
-    	loader.setController(cgc);
+    	FXMLLoader loader = new FXMLLoader(Controleur.class.getResource("CadreGribouille.fxml"));
+    	
         scene = new Scene(loader.load());
         stage.setScene(scene);
+        Controleur controleur = loader.getController();
         stage.titleProperty().bind(dessin.nomDuFichierProperty());
         stage.show();
         stage.setOnCloseRequest( event-> {

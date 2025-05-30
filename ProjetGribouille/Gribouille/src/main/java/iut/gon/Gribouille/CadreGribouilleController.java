@@ -47,7 +47,6 @@ public class CadreGribouilleController implements Initializable {
 		public void initialize(URL location, ResourceBundle resources) {
 	    	canvas.widthProperty().bind(pane.widthProperty());
 	    	canvas.heightProperty().bind( pane.heightProperty());
-	    	System.out.println(dessin.getFigures());
 	    	canvas.heightProperty().addListener((obs, nouvelle, ancienne) ->{
 	    		for(int i =1; i< dessin.getFigures().size(); i++ ) {
 	    				if(i+2<= dessin.getFigures().size()) {
