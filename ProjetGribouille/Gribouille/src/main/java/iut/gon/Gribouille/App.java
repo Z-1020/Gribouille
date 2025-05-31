@@ -1,6 +1,8 @@
 package iut.gon.Gribouille;
 
 import javafx.application.Application;
+import javafx.event.Event;
+import javafx.event.EventType;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -36,6 +38,7 @@ public class App extends Application {
         Controleur controleur = loader.getController();
         stage.titleProperty().bind(dessin.nomDuFichierProperty());
         stage.show();
+        Event event = new Event(EventType.ROOT);
         	controleur.onQuitter(stage);
         
     }

@@ -91,6 +91,10 @@ public class Controleur implements Initializable {
         	if (d.confirmation() == true) {
         		Platform.exit();
         	}
+        	else {
+        		event.consume();
+        	}
+        	
 	});
 	}
 
