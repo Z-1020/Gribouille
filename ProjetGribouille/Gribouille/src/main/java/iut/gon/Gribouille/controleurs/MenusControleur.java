@@ -10,10 +10,12 @@ import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.ToggleGroup;
+import javafx.stage.Stage;
 
 public class MenusControleur implements Initializable {
 	
-	public Controleur menusControleurs = new Controleur();
+	public @FXML Controleur menusControleur;
+	
 	@FXML
 	public MenuBar menuBar;
 	@FXML
@@ -67,11 +69,14 @@ public class MenusControleur implements Initializable {
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		// TODO Auto-generated method stub
-		
+		System.out.println("controleur menu");
 	}
 	public void setMenusControleur(Controleur controleur) {
-		this.menusControleurs = controleur;
+		this.menusControleur = controleur;
+	}
+	
+	public void onQuitte(Stage stage) {
+		menusControleur.onQuitter(stage);
 	}
 
 }

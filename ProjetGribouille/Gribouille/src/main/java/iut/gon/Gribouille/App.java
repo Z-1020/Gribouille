@@ -29,19 +29,14 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
     	
     	Dessin dessin = new Dessin();
-    	FXMLLoader loader = new FXMLLoader(getClass().getResource("CadreGribouille.fxml"));
+    	FXMLLoader loader = new FXMLLoader(App.class.getResource("CadreGribouille.fxml"));
     	
         scene = new Scene(loader.load());
         stage.setScene(scene);
         Controleur controleur = loader.getController();
         stage.titleProperty().bind(dessin.nomDuFichierProperty());
         stage.show();
-        stage.setOnCloseRequest( event-> {
-        	Dialogues d = new Dialogues();
-        	if (d.confirmation() == false) {
-        		event.consume();
-        	}
-        });
+        	controleur.onQuitter(stage);
         
     }
     
