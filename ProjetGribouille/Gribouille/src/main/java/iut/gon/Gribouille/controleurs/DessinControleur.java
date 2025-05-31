@@ -14,7 +14,7 @@ import javafx.scene.layout.Pane;
 
 public class DessinControleur implements Initializable{
 	
-	public Controleur dessinControleur = new Controleur();
+	public @FXML Controleur dessinControleur;
 	@FXML
 	public  Canvas canvas;
 	@FXML
@@ -22,7 +22,7 @@ public class DessinControleur implements Initializable{
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		
+		System.out.println("controleur dessin");
 	}
 	public void setDessinControleur(Controleur controleur) {
 		this.dessinControleur = controleur;
