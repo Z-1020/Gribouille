@@ -6,4 +6,5 @@ module iut.gon.Gribouille {
 
     opens iut.gon.Gribouille to javafx.fxml;
     exports iut.gon.Gribouille;
+    exports iut.gon.Gribouille.controleurs to javafx.fxml;
 }

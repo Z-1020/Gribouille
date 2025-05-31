@@ -29,7 +29,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
     	
     	Dessin dessin = new Dessin();
-    	FXMLLoader loader = new FXMLLoader(Controleur.class.getResource("CadreGribouille.fxml"));
+    	FXMLLoader loader = new FXMLLoader(getClass().getResource("CadreGribouille.fxml"));
     	
         scene = new Scene(loader.load());
         stage.setScene(scene);
