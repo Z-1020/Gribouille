@@ -23,6 +23,8 @@ public class DessinControleur implements Initializable{
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		System.out.println("controleur dessin");
+		canvas.widthProperty().bind(pane.widthProperty());
+    	canvas.heightProperty().bind( pane.heightProperty());
 	}
 	public void setDessinControleur(Controleur controleur) {
 		this.dessinControleur = controleur;
