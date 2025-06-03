@@ -6,6 +6,8 @@ import java.util.ResourceBundle;
 import iut.gon.Gribouille.Dialogues;
 import iut.gon.Gribouille.modele.Dessin;
 import iut.gon.Gribouille.modele.Figure;
+import iut.gon.Gribouille.modele.Point;
+import iut.gon.Gribouille.modele.Trace;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -17,20 +19,16 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 public class Controleur implements Initializable {
-	
-	public Controleur() {
-		
-	}
-	
 	public final Dessin dessin = new Dessin();
 	public  Figure figure;
-	public final  SimpleDoubleProperty precX = new SimpleDoubleProperty();
-	public final  SimpleDoubleProperty precY = new SimpleDoubleProperty();
+	public final  SimpleDoubleProperty precX;
+	public final  SimpleDoubleProperty precY;
 	
 	public @FXML MenusControleur menusControleur = new MenusControleur();
 	public @FXML DessinControleur dessinControleur = new DessinControleur();
@@ -40,27 +38,29 @@ public class Controleur implements Initializable {
 	public final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<Color>(Color.BLACK);
 	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 
-	
-    @FXML
-    private Pane pane;
    
     @FXML
     private Label labelY;
     @FXML
     private Label labelX;
-
     @FXML
-    private Canvas canvas;
-    
-    
+    public Canvas canvas;
+	
+    public Controleur() {
+		this.precX = new SimpleDoubleProperty(1);
+		this.precY = new SimpleDoubleProperty(1);
+		System.out.println(precX);
+	}
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		System.out.println("controleur");
-		menusControleur.setMenusControleur(this);
-		dessinControleur.setDessinControleur(this);
-		statutControleur.setStatutControleur(this);
-		couleursControleur.setCouleursControleur(this);
+	/*	Controleur controleur = new Controleur();
+		menusControleur.setMenusControleur(controleur);
+		dessinControleur.setDessinControleur(controleur);
+		statutControleur.setStatutControleur(controleur);
+		couleursControleur.setCouleursControleur(controleur);*/
+		
 	}
 
 
@@ -96,6 +96,20 @@ public class Controleur implements Initializable {
         	}
         	
 	});
+    }
+	
+	public void onMousePress(MouseEvent event ) {
+		precX.set(event.getX());
+		precY.set(event.getY());
+		
+	}
+	
+	public void onMouseDrag() {
+	
+	}
+	
+	public void onMouseMove() {
+		
 	}
 
 }

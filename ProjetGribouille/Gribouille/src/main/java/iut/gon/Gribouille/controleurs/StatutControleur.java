@@ -10,7 +10,7 @@ import javafx.scene.layout.GridPane;
 
 public class StatutControleur implements Initializable{
 	
-	public @FXML Controleur statutControleur;
+	public @FXML Controleur controleur;
 	
 	@FXML
 	public GridPane statut;
@@ -31,7 +31,7 @@ public class StatutControleur implements Initializable{
 		
 	}
 	public void setStatutControleur(Controleur controleur) {
-		this.statutControleur = controleur;
+		this.controleur = controleur;
 	}
 
 }
