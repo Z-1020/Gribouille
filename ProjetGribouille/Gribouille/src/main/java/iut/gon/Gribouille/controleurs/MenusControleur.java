@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 
 public class MenusControleur implements Initializable {
 	
-	public @FXML Controleur menusControleur;
+	public @FXML Controleur controleur;
 	
 	@FXML
 	public MenuBar menuBar;
@@ -69,14 +69,14 @@ public class MenusControleur implements Initializable {
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		System.out.println("controleur menu");
+
 	}
-	public void setMenusControleur(Controleur controleur) {
-		this.menusControleur = controleur;
+	public void setMenusControleur(Controleur ctl) {
+		controleur = ctl;
 	}
 	
 	public void onQuitte(Stage stage) {
-		menusControleur.onQuitter(stage);
+		this.controleur.onQuitter(stage);
 	}
 
 }

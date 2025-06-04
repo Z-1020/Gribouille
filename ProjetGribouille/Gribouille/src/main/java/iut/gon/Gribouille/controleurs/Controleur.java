@@ -6,6 +6,8 @@ import java.util.ResourceBundle;
 import iut.gon.Gribouille.Dialogues;
 import iut.gon.Gribouille.modele.Dessin;
 import iut.gon.Gribouille.modele.Figure;
+import iut.gon.Gribouille.modele.Point;
+import iut.gon.Gribouille.modele.Trace;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -17,50 +19,41 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 public class Controleur implements Initializable {
-	
-	public Controleur() {
-		
-	}
-	
 	public final Dessin dessin = new Dessin();
 	public  Figure figure;
-	public final  SimpleDoubleProperty precX = new SimpleDoubleProperty();
-	public final  SimpleDoubleProperty precY = new SimpleDoubleProperty();
+	public final  SimpleDoubleProperty precX = new SimpleDoubleProperty(0);
+	public final  SimpleDoubleProperty precY = new SimpleDoubleProperty(0);
 	
-	public @FXML MenusControleur menusControleur = new MenusControleur();
-	public @FXML DessinControleur dessinControleur = new DessinControleur();
-	public @FXML StatutControleur statutControleur = new StatutControleur();
-	public @FXML CouleursControleur couleursControleur = new CouleursControleur();
+	@FXML
+	public MenusControleur menusController;
+	
+	@FXML
+	public DessinControleur dessinController;
+	
+	@FXML
+	public StatutControleur statutController;
+	
+	@FXML
+	public CouleursControleur couleurController;
 	
 	public final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<Color>(Color.BLACK);
 	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 
 	
-    @FXML
-    private Pane pane;
-   
-    @FXML
-    private Label labelY;
-    @FXML
-    private Label labelX;
-
-    @FXML
-    private Canvas canvas;
-    
-    
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		System.out.println("controleur");
-		menusControleur.setMenusControleur(this);
-		dessinControleur.setDessinControleur(this);
-		statutControleur.setStatutControleur(this);
-		couleursControleur.setCouleursControleur(this);
+		menusController.setMenusControleur(this);
+		dessinController.setDessinControleur(this);
+		statutController.setStatutControleur(this);
+		couleurController.setCouleursControleur(this);
+		
 	}
 
 
@@ -96,6 +89,42 @@ public class Controleur implements Initializable {
         	}
         	
 	});
+    }
+	public void efface() {
+		
+		dessinController.canvas.getGraphicsContext2D().clearRect(0,0,dessinController.canvas.getWidth(), dessinController.canvas.getHeight());
+	}
+	
+	public void trace(double x1, double y1, double x2, double y2 ) {
+		dessinController.canvas.getGraphicsContext2D().strokeLine(x1, y1, x2, y2);
+	}
+	
+	
+	public void onMousePress(MouseEvent event ) {
+		precX.set(event.getX());
+		precY.set(event.getY());
+		this.figure = new Trace(1,"BLACK", event.getX(), event.getY());
+		this.dessin.addFigure(this.figure);
+		
+	}
+	
+	public void onMouseDrag(MouseEvent event) {
+		if(event.getX() >=0 && event.getX()<=dessinController.pane.getWidth() && event.getY() >=0 && event.getY()<=dessinController.pane.getHeight() ) {
+		trace(precX.doubleValue(), precY.doubleValue(), event.getX(), event.getY());
+		this.figure.addPoint(event.getX(), event.getY());
+		dessine(event);
+		}
+	
+	}
+	public void dessine(MouseEvent event) {
+    		dessinController.canvas.getGraphicsContext2D().strokeLine(precX.get(), precY.get(), event.getX(), event.getY());
+    		precX.set(event.getX());
+    		precY.set(event.getY());
+    }
+	
+	public void onMouseMove(MouseEvent event) {
+		statutController.labelY.textProperty().bind(precX.asString());
+    	statutController.labelX.textProperty().bind(precY.asString());
 	}
 
 }

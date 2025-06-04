@@ -22,6 +22,6 @@
 
       <Pane fx:id="pane" BorderPane.alignment="CENTER" fx:controller="iut.gon.Gribouille.controleurs.DessinControleur" xmlns="http://javafx.com/javafx/21.0.2" xmlns:fx="http://javafx.com/fxml/1">
          <children>
-            <Canvas fx:id="canvas" height="500.0" width="500.0" />
+            <Canvas fx:id="canvas" height="500.0" width="500.0" onMousePressed="#onMousePress" onMouseDragged = "#onMouseDrag" onMouseMoved="#onMouseMove"/>
          </children>
       </Pane>

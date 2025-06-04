@@ -12,7 +12,7 @@ import javafx.scene.shape.Rectangle;
 
 public class CouleursControleur implements Initializable{
 	
-	public @FXML Controleur couleursControleur;
+	public Controleur controleur;
 	@FXML
 	public VBox couleur;
 	@FXML
@@ -24,11 +24,12 @@ public class CouleursControleur implements Initializable{
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		System.out.println("controleur couleur");
+		
+		
 	}
 	
-	public void setCouleursControleur(Controleur controleur) {
-		this.couleursControleur = controleur;
+	public void setCouleursControleur(Controleur ctl) {
+		controleur = ctl;
 	}
 	
 }
