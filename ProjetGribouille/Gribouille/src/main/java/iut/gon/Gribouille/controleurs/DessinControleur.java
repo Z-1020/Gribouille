@@ -75,8 +75,8 @@ public class DessinControleur implements Initializable{
 		controleur.onMousePress(event);
 	}
 	
-	public void onMouseMove() {
-		
+	public void onMouseMove(MouseEvent event) {
+		controleur.onMouseMove(event);
 	}
 	
 	public void onMouseDrag(MouseEvent event) {
