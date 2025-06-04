@@ -94,15 +94,18 @@ public class Controleur implements Initializable {
 	public void onMousePress(MouseEvent event ) {
 		precX.set(event.getX());
 		precY.set(event.getY());
+		this.figure = new Trace(1,"BLACK", event.getX(), event.getY());
+		this.dessin.addFigure(this.figure);
 		
 	}
 	
 	public void onMouseDrag(MouseEvent event) {
-		Trace trace = new Trace(0, "black", precX.getValue(),  precY.getValue());
+		if(event.getX() >=0 && event.getX()<=dessinController.pane.getWidth() && event.getY() >=0 && event.getY()<=dessinController.pane.getHeight() ) {
 		dessinController.canvas.getGraphicsContext2D().strokeLine(precX.doubleValue(), precY.doubleValue(), event.getX(), event.getY());
+		this.figure.addPoint(event.getX(), event.getY());
 		precX.setValue(event.getX());
 		precY.setValue(event.getY());
-		dessin.addFigure(trace);
+		}
 	
 	}
 	

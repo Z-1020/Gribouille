@@ -4,6 +4,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import iut.gon.Gribouille.modele.Dessin;
+import iut.gon.Gribouille.modele.Figure;
 import iut.gon.Gribouille.modele.Point;
 import iut.gon.Gribouille.modele.Trace;
 import javafx.fxml.FXML;
@@ -26,6 +27,35 @@ public class DessinControleur implements Initializable{
 	public void initialize(URL location, ResourceBundle resources) {
 		canvas.widthProperty().bind(pane.widthProperty());
     	canvas.heightProperty().bind( pane.heightProperty());
+    	canvas.widthProperty().addListener((obs, nouvelle, ancienne)->{
+            for(Figure fig : controleur.dessin.getFigures()) {
+                controleur.precX.set(fig.getPoints().get(0).getX());
+                controleur.precY.set(fig.getPoints().get(0).getY());
+                for(Point point : fig.getPoints()) {
+                    canvas.getGraphicsContext2D().strokeLine(controleur.precX.get(), controleur.precY.get(), point.getX(), point.getY());
+                    controleur.precX.set(point.getX());
+                    controleur.precY.set(point.getY());;
+
+                }
+
+            }
+
+        });
+    	canvas.heightProperty().addListener((obs, nouvelle, ancienne)->{
+    		
+            for(Figure fig : controleur.dessin.getFigures()) {
+                controleur.precX.set(fig.getPoints().get(0).getX());
+                controleur.precY.set(fig.getPoints().get(0).getY());
+                for(Point point : fig.getPoints()) {
+                    canvas.getGraphicsContext2D().strokeLine(controleur.precX.get(), controleur.precY.get(), point.getX(), point.getY());
+                    controleur.precX.set(point.getX());
+                    controleur.precY.set(point.getY());;
+
+                }
+
+            }
+
+        });
 	}
 	public void setDessinControleur(Controleur ctl) {
 		this.controleur = ctl;
