@@ -32,7 +32,7 @@ public class DessinControleur implements Initializable{
                 controleur.precX.set(fig.getPoints().get(0).getX());
                 controleur.precY.set(fig.getPoints().get(0).getY());
                 for(Point point : fig.getPoints()) {
-                    canvas.getGraphicsContext2D().strokeLine(controleur.precX.get(), controleur.precY.get(), point.getX(), point.getY());
+                	controleur.trace(controleur.precX.get(), controleur.precY.get(), point.getX(), point.getY());
                     controleur.precX.set(point.getX());
                     controleur.precY.set(point.getY());;
 
@@ -47,9 +47,9 @@ public class DessinControleur implements Initializable{
                 controleur.precX.set(fig.getPoints().get(0).getX());
                 controleur.precY.set(fig.getPoints().get(0).getY());
                 for(Point point : fig.getPoints()) {
-                    canvas.getGraphicsContext2D().strokeLine(controleur.precX.get(), controleur.precY.get(), point.getX(), point.getY());
+                    controleur.trace(controleur.precX.get(), controleur.precY.get(), point.getX(), point.getY());
                     controleur.precX.set(point.getX());
-                    controleur.precY.set(point.getY());;
+                    controleur.precY.set(point.getY());
 
                 }
 

@@ -112,11 +112,15 @@ public class Controleur implements Initializable {
 		if(event.getX() >=0 && event.getX()<=dessinController.pane.getWidth() && event.getY() >=0 && event.getY()<=dessinController.pane.getHeight() ) {
 		trace(precX.doubleValue(), precY.doubleValue(), event.getX(), event.getY());
 		this.figure.addPoint(event.getX(), event.getY());
-		precX.setValue(event.getX());
-		precY.setValue(event.getY());
+		dessine(event);
 		}
 	
 	}
+	public void dessine(MouseEvent event) {
+    		dessinController.canvas.getGraphicsContext2D().strokeLine(precX.get(), precY.get(), event.getX(), event.getY());
+    		precX.set(event.getX());
+    		precY.set(event.getY());
+    }
 	
 	public void onMouseMove(MouseEvent event) {
 		statutController.labelY.textProperty().bind(precX.asString());
