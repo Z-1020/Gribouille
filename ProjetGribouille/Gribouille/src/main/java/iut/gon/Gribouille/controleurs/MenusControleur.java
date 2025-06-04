@@ -69,15 +69,14 @@ public class MenusControleur implements Initializable {
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		System.out.println("controleur menu");
-		setMenusControleur(controleur);
+
 	}
-	public void setMenusControleur(Controleur controleur) {
-		this.controleur = controleur;
+	public void setMenusControleur(Controleur ctl) {
+		controleur = ctl;
 	}
 	
 	public void onQuitte(Stage stage) {
-		controleur.onQuitter(stage);
+		this.controleur.onQuitter(stage);
 	}
 
 }

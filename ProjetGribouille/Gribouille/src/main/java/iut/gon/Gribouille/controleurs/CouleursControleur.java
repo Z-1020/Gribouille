@@ -24,12 +24,12 @@ public class CouleursControleur implements Initializable{
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		System.out.println("controleur couleur");
-		controleur = new Controleur();
+		
+		
 	}
 	
-	public void setCouleursControleur(Controleur controleur) {
-		this.controleur = controleur;
+	public void setCouleursControleur(Controleur ctl) {
+		controleur = ctl;
 	}
 	
 }

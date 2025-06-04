@@ -27,39 +27,32 @@ import javafx.stage.Stage;
 public class Controleur implements Initializable {
 	public final Dessin dessin = new Dessin();
 	public  Figure figure;
-	public final  SimpleDoubleProperty precX;
-	public final  SimpleDoubleProperty precY;
+	public final  SimpleDoubleProperty precX = new SimpleDoubleProperty(0);
+	public final  SimpleDoubleProperty precY = new SimpleDoubleProperty(0);
 	
-	public @FXML MenusControleur menusControleur = new MenusControleur();
-	public @FXML DessinControleur dessinControleur = new DessinControleur();
-	public @FXML StatutControleur statutControleur = new StatutControleur();
-	public @FXML CouleursControleur couleursControleur = new CouleursControleur();
+	@FXML
+	public MenusControleur menusController;
+	
+	@FXML
+	public DessinControleur dessinController;
+	
+	@FXML
+	public StatutControleur statutController;
+	
+	@FXML
+	public CouleursControleur couleurController;
 	
 	public final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<Color>(Color.BLACK);
 	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 
-   
-    @FXML
-    private Label labelY;
-    @FXML
-    private Label labelX;
-    @FXML
-    public Canvas canvas;
 	
-    public Controleur() {
-		this.precX = new SimpleDoubleProperty(1);
-		this.precY = new SimpleDoubleProperty(1);
-		System.out.println(precX);
-	}
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		System.out.println("controleur");
-	/*	Controleur controleur = new Controleur();
-		menusControleur.setMenusControleur(controleur);
-		dessinControleur.setDessinControleur(controleur);
-		statutControleur.setStatutControleur(controleur);
-		couleursControleur.setCouleursControleur(controleur);*/
+		menusController.setMenusControleur(this);
+		dessinController.setDessinControleur(this);
+		statutController.setStatutControleur(this);
+		couleurController.setCouleursControleur(this);
 		
 	}
 
@@ -104,7 +97,12 @@ public class Controleur implements Initializable {
 		
 	}
 	
-	public void onMouseDrag() {
+	public void onMouseDrag(MouseEvent event) {
+		Trace trace = new Trace(0, "black", precX.getValue(),  precY.getValue());
+		dessinController.canvas.getGraphicsContext2D().strokeLine(precX.doubleValue(), precY.doubleValue(), event.getX(), event.getY());
+		precX.setValue(event.getX());
+		precY.setValue(event.getY());
+		dessin.addFigure(trace);
 	
 	}
 	

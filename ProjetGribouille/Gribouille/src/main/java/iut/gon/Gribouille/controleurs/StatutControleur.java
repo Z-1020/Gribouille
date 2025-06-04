@@ -27,11 +27,10 @@ public class StatutControleur implements Initializable{
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		System.out.println("controleur statut");
 		
 	}
-	public void setStatutControleur(Controleur controleur) {
-		this.controleur = controleur;
+	public void setStatutControleur(Controleur ctl) {
+		this.controleur = ctl;
 	}
 
 }

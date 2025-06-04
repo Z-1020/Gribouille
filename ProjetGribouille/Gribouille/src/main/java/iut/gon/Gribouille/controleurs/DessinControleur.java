@@ -14,7 +14,7 @@ import javafx.scene.layout.Pane;
 
 public class DessinControleur implements Initializable{
 	
-	public Controleur controleur;
+	public @FXML Controleur controleur;
 	
 	@FXML
 	public  Canvas canvas;
@@ -24,14 +24,11 @@ public class DessinControleur implements Initializable{
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		setDessinControleur(controleur);
-		System.out.println("controleur dessin");
-		System.out.println(canvas.getHeight());
 		canvas.widthProperty().bind(pane.widthProperty());
     	canvas.heightProperty().bind( pane.heightProperty());
 	}
-	public void setDessinControleur(Controleur controleur) {
-		this.controleur = controleur;
+	public void setDessinControleur(Controleur ctl) {
+		this.controleur = ctl;
 	}
 	
 	public void efface() {
@@ -53,5 +50,6 @@ public class DessinControleur implements Initializable{
 	}
 	
 	public void onMouseDrag(MouseEvent event) {
+		this.controleur.onMouseDrag(event);
 	}
 }

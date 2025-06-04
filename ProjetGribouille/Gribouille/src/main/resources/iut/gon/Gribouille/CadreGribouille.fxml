@@ -21,7 +21,7 @@
    </top>
    
    <right>
-      <fx:include  source="couleurs.fxml"/>
+      <fx:include fx:id="couleur" source="couleurs.fxml" />
    </right>
    
    <bottom>
@@ -29,6 +29,6 @@
    </bottom>
    
    <center>
-      <fx:include fx:id="pane" source="dessin.fxml"/>
+      <fx:include fx:id="dessin" source="dessin.fxml"/>
    </center>
 </BorderPane>
