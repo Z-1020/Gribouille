@@ -53,6 +53,10 @@ public class Controleur implements Initializable {
 		dessinController.setDessinControleur(this);
 		statutController.setStatutControleur(this);
 		couleurController.setCouleursControleur(this);
+		statutController.labelY.textProperty().bind(precX.asString());
+    	statutController.labelX.textProperty().bind(precY.asString());
+    	statutController.labelEpaisseur.textProperty().bind(epaisseur.asString());
+    	statutController.couleur.textProperty().bind(couleur.asString());
 		
 	}
 
@@ -125,6 +129,7 @@ public class Controleur implements Initializable {
 	public void onMouseMove(MouseEvent event) {
 		statutController.labelY.textProperty().bind(precX.asString());
     	statutController.labelX.textProperty().bind(precY.asString());
+    	
 	}
 
 }

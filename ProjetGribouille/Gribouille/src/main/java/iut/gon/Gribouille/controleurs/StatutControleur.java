@@ -27,7 +27,6 @@ public class StatutControleur implements Initializable{
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		
 	}
 	public void setStatutControleur(Controleur ctl) {
 		this.controleur = ctl;
