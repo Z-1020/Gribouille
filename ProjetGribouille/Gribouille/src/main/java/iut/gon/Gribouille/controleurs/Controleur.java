@@ -22,6 +22,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 import javafx.stage.Stage;
 
 public class Controleur implements Initializable {
@@ -106,24 +107,6 @@ public class Controleur implements Initializable {
 		dessinController.canvas.getGraphicsContext2D().strokeLine(x1, y1, x2, y2);
 	}
 	
-/*	
-	public void onMousePress(MouseEvent event ) {
-		precX.set(event.getX());
-		precY.set(event.getY());
-		this.figure = new Trace(1,"BLACK", event.getX(), event.getY());
-		this.dessin.addFigure(this.figure);
-		
-	}
-	
-	public void onMouseDrag(MouseEvent event) {
-		if(event.getX() >=0 && event.getX()<=dessinController.pane.getWidth() && event.getY() >=0 && event.getY()<=dessinController.pane.getHeight() ) {
-		trace(precX.doubleValue(), precY.doubleValue(), event.getX(), event.getY());
-		this.figure.addPoint(event.getX(), event.getY());
-		dessine(event);
-		}
-	
-	}
-	*/
 	public void dessine(MouseEvent event) {
     		dessinController.canvas.getGraphicsContext2D().strokeLine(precX.get(), precY.get(), event.getX(), event.getY());
     		precX.set(event.getX());
@@ -142,6 +125,35 @@ public class Controleur implements Initializable {
 	public void onCrayon() {
 		this.outil = new OutilCrayon(this);
 		
+	}
+	public void setCouleur(Paint couleur) {
+		this.couleur.setValue((Color) couleur);
+		dessinController.setCouleur(couleur);
+	}
+	
+	public void onKeyPressed(String text) {
+		switch(text) {
+		case "e": onEtoile(); break;
+		case "c": onCrayon();break;
+		case "1": dessinController.setEpaisseur(1);break;
+		case "2": dessinController.setEpaisseur(2);break;
+		case "3": dessinController.setEpaisseur(3);break;
+		case "4": dessinController.setEpaisseur(4);break;
+		case "5": dessinController.setEpaisseur(5);break;
+		case "6": dessinController.setEpaisseur(6);break;
+		case "7": dessinController.setEpaisseur(7);break;
+		case "8": dessinController.setEpaisseur(8);break;
+		case "9": dessinController.setEpaisseur(9);break;
+		case "r": dessinController.setCouleur(couleurController.rectangle1.getFill());break;
+		case "v": dessinController.setCouleur(couleurController.rectangle2.getFill());break;
+		case "b": dessinController.setCouleur(couleurController.rectangle3.getFill());break;
+		case "y": dessinController.setCouleur(couleurController.rectangle4.getFill());break;
+		case "m": dessinController.setCouleur(couleurController.rectangle5.getFill());break;
+		case "j": dessinController.setCouleur(couleurController.rectangle6.getFill());break;
+		case "n": dessinController.setCouleur(couleurController.rectangle7.getFill());break;
+		case "w": dessinController.setCouleur(couleurController.rectangle8.getFill());break;
+		
+		}
 	}
 
 }

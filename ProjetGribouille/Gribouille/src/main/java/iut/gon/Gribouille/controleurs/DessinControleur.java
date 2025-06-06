@@ -12,6 +12,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Paint;
 
 public class DessinControleur implements Initializable{
 	
@@ -84,5 +85,8 @@ public class DessinControleur implements Initializable{
 	}
 	public void setEpaisseur(int epaisseur) {
 		canvas.getGraphicsContext2D().setLineWidth(epaisseur);
+	}
+	public void setCouleur(Paint couleur) {
+		canvas.getGraphicsContext2D().setStroke(couleur);
 	}
 }
