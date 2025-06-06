@@ -43,7 +43,7 @@ public class Controleur implements Initializable {
 	public CouleursControleur couleurController;
 	
 	public final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<Color>(Color.BLACK);
-	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
+	public  SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 	public Outil outil = new OutilCrayon(this);
 	
 	
@@ -80,6 +80,9 @@ public class Controleur implements Initializable {
 
 	public SimpleIntegerProperty getEpaisseur() {
 		return epaisseur;
+	}
+	public void setEpaisseur(SimpleIntegerProperty epaisseur) {
+		this.epaisseur = epaisseur;
 	}
 	
 	public void onQuitter(Stage stage) {
@@ -135,11 +138,10 @@ public class Controleur implements Initializable {
 	
 	public void onEtoile(){
 		this.outil = new OutilEtoile(this);
-		System.out.println(1);
 	}
 	public void onCrayon() {
 		this.outil = new OutilCrayon(this);
-		System.out.println(2);
+		
 	}
 
 }

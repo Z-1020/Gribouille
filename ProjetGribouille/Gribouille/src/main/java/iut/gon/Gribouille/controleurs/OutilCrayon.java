@@ -12,7 +12,7 @@ public class OutilCrayon extends Outil{
 	public void onMousePress(MouseEvent event) {
 		controleur.precX.set(event.getX());
 		controleur.precY.set(event.getY());
-		controleur.figure = new Trace(1,"BLACK", event.getX(), event.getY());
+		controleur.figure = new Trace(controleur.epaisseur.get(),"BLACK", event.getX(), event.getY());
 		controleur.dessin.addFigure(controleur.figure);
 	}
 	

@@ -82,4 +82,7 @@ public class DessinControleur implements Initializable{
 	public void onMouseDrag(MouseEvent event) {
 		this.controleur.outil.onMouseDrag(event);
 	}
+	public void setEpaisseur(int epaisseur) {
+		canvas.getGraphicsContext2D().setLineWidth(epaisseur);
+	}
 }
