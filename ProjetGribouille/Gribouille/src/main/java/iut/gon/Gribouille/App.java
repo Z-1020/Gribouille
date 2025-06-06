@@ -47,10 +47,12 @@ public class App extends Application {
         stage.setScene(scene);
         Controleur controleur = loader.getController();
         
-        stage.titleProperty().bind(dessin.nomDuFichierProperty());
+        stage.titleProperty().bind(controleur.dessin.nomDuFichierProperty());
         stage.addEventHandler(KeyEvent.KEY_PRESSED, event->{
         	controleur.onKeyPressed(event.getText());
         });
+        controleur.sauvegarder();
+        controleur.charger();
         stage.show();
         	controleur.onQuitter(stage);
         
