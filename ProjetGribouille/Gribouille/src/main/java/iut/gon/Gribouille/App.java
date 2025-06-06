@@ -9,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -47,6 +48,9 @@ public class App extends Application {
         Controleur controleur = loader.getController();
         
         stage.titleProperty().bind(dessin.nomDuFichierProperty());
+        stage.addEventHandler(KeyEvent.KEY_PRESSED, event->{
+        	controleur.onKeyPressed(event.getText());
+        });
         stage.show();
         	controleur.onQuitter(stage);
         

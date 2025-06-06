@@ -78,7 +78,36 @@ public class MenusControleur implements Initializable {
 			}
 	
 		});
-		
+		radiogroup1.selectedToggleProperty().addListener((obs, ancienne, nouvelle)->{
+			if(ep1.isSelected()) {
+				controleur.dessinController.setEpaisseur(1);
+			}
+			else if(ep2.isSelected()) {
+				controleur.dessinController.setEpaisseur(2);
+			}
+			else if(ep3.isSelected()) {
+				controleur.dessinController.setEpaisseur(3);
+			}
+			else if(ep4.isSelected()) {
+				controleur.dessinController.setEpaisseur(4);
+			}
+			else if(ep5.isSelected()) {
+				controleur.dessinController.setEpaisseur(5);
+			}
+			else if(ep6.isSelected()) {
+				controleur.dessinController.setEpaisseur(6);
+			}
+			else if(ep7.isSelected()) {
+				controleur.dessinController.setEpaisseur(7);
+			}
+			else if(ep8.isSelected()) {
+				controleur.dessinController.setEpaisseur(8);
+			}
+			else if(ep9.isSelected()) {
+				controleur.dessinController.setEpaisseur(9);
+			}
+			
+		});
 		
 	}
 	public void setMenusControleur(Controleur ctl) {

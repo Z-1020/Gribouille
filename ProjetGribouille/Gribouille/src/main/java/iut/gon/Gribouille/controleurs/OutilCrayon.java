@@ -2,6 +2,7 @@ package iut.gon.Gribouille.controleurs;
 
 import iut.gon.Gribouille.modele.Trace;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.paint.Color;
 
 public class OutilCrayon extends Outil{
 
@@ -12,7 +13,7 @@ public class OutilCrayon extends Outil{
 	public void onMousePress(MouseEvent event) {
 		controleur.precX.set(event.getX());
 		controleur.precY.set(event.getY());
-		controleur.figure = new Trace(1,"BLACK", event.getX(), event.getY());
+		controleur.figure = new Trace(controleur.epaisseur.get(),controleur.couleur.toString(), event.getX(), event.getY());
 		controleur.dessin.addFigure(controleur.figure);
 	}
 	
