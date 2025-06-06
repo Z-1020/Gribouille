@@ -44,7 +44,7 @@ public class Controleur implements Initializable {
 	
 	public final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<Color>(Color.BLACK);
 	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
-
+	public Outil outil = new OutilCrayon(this);
 	
 	
 	@Override
@@ -103,7 +103,7 @@ public class Controleur implements Initializable {
 		dessinController.canvas.getGraphicsContext2D().strokeLine(x1, y1, x2, y2);
 	}
 	
-	
+/*	
 	public void onMousePress(MouseEvent event ) {
 		precX.set(event.getX());
 		precY.set(event.getY());
@@ -120,6 +120,7 @@ public class Controleur implements Initializable {
 		}
 	
 	}
+	*/
 	public void dessine(MouseEvent event) {
     		dessinController.canvas.getGraphicsContext2D().strokeLine(precX.get(), precY.get(), event.getX(), event.getY());
     		precX.set(event.getX());

@@ -72,7 +72,7 @@ public class DessinControleur implements Initializable{
 	}
 	
 	public void onMousePress(MouseEvent event) {
-		controleur.onMousePress(event);
+		controleur.outil.onMousePress(event);
 	}
 	
 	public void onMouseMove(MouseEvent event) {
@@ -80,6 +80,6 @@ public class DessinControleur implements Initializable{
 	}
 	
 	public void onMouseDrag(MouseEvent event) {
-		this.controleur.onMouseDrag(event);
+		this.controleur.outil.onMouseDrag(event);
 	}
 }

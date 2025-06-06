@@ -12,6 +12,6 @@ public abstract class Outil {
 	
 	public void onMousePress(MouseEvent event) {}
 	
-	public void onMouseDragg(MouseEvent event) {}
+	public void onMouseDrag(MouseEvent event) {}
 
 }
