@@ -1,0 +1,145 @@
+package iut.gon.Gribouille.controleurs;
+
+import java.net.URL;
+import java.util.ResourceBundle;
+
+import iut.gon.Gribouille.Dialogues;
+import iut.gon.Gribouille.modele.Dessin;
+import iut.gon.Gribouille.modele.Figure;
+import iut.gon.Gribouille.modele.Point;
+import iut.gon.Gribouille.modele.Trace;
+import javafx.application.Platform;
+import javafx.beans.property.SimpleDoubleProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.stage.Stage;
+
+public class Controleur implements Initializable {
+	public final Dessin dessin = new Dessin();
+	public  Figure figure;
+	public final  SimpleDoubleProperty precX = new SimpleDoubleProperty(0);
+	public final  SimpleDoubleProperty precY = new SimpleDoubleProperty(0);
+	
+	@FXML
+	public MenusControleur menusController;
+	
+	@FXML
+	public DessinControleur dessinController;
+	
+	@FXML
+	public StatutControleur statutController;
+	
+	@FXML
+	public CouleursControleur couleurController;
+	
+	public final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<Color>(Color.BLACK);
+	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
+	public Outil outil = new OutilCrayon(this);
+	
+	
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		menusController.setMenusControleur(this);
+		dessinController.setDessinControleur(this);
+		statutController.setStatutControleur(this);
+		couleurController.setCouleursControleur(this);
+		statutController.labelY.textProperty().bind(precX.asString());
+    	statutController.labelX.textProperty().bind(precY.asString());
+    	statutController.labelEpaisseur.textProperty().bind(epaisseur.asString());
+    	statutController.couleur.textProperty().bind(couleur.asString());
+		
+	}
+
+
+	public Dessin getDessin() {
+		return dessin;
+	}
+
+	public Figure getFigure() {
+		return figure;
+	}
+
+
+	public void setFigure(Figure figure) {
+		this.figure = figure;
+	}
+	public SimpleObjectProperty<Color> getCouleur() {
+		return couleur;
+	}
+
+
+	public SimpleIntegerProperty getEpaisseur() {
+		return epaisseur;
+	}
+	
+	public void onQuitter(Stage stage) {
+		stage.setOnCloseRequest( event-> {
+        	Dialogues d = new Dialogues();
+        	if (d.confirmation() == true) {
+        		Platform.exit();
+        	}
+        	else {
+        		event.consume();
+        	}
+        	
+	});
+    }
+	public void efface() {
+		
+		dessinController.canvas.getGraphicsContext2D().clearRect(0,0,dessinController.canvas.getWidth(), dessinController.canvas.getHeight());
+	}
+	
+	public void trace(double x1, double y1, double x2, double y2 ) {
+		dessinController.canvas.getGraphicsContext2D().strokeLine(x1, y1, x2, y2);
+	}
+	
+/*	
+	public void onMousePress(MouseEvent event ) {
+		precX.set(event.getX());
+		precY.set(event.getY());
+		this.figure = new Trace(1,"BLACK", event.getX(), event.getY());
+		this.dessin.addFigure(this.figure);
+		
+	}
+	
+	public void onMouseDrag(MouseEvent event) {
+		if(event.getX() >=0 && event.getX()<=dessinController.pane.getWidth() && event.getY() >=0 && event.getY()<=dessinController.pane.getHeight() ) {
+		trace(precX.doubleValue(), precY.doubleValue(), event.getX(), event.getY());
+		this.figure.addPoint(event.getX(), event.getY());
+		dessine(event);
+		}
+	
+	}
+	*/
+	public void dessine(MouseEvent event) {
+    		dessinController.canvas.getGraphicsContext2D().strokeLine(precX.get(), precY.get(), event.getX(), event.getY());
+    		precX.set(event.getX());
+    		precY.set(event.getY());
+    }
+	
+	public void onMouseMove(MouseEvent event) {
+		statutController.labelY.textProperty().bind(precX.asString());
+    	statutController.labelX.textProperty().bind(precY.asString());
+    	
+	}
+	
+	public void onEtoile(){
+		this.outil = new OutilEtoile(this);
+		System.out.println(1);
+	}
+	public void onCrayon() {
+		this.outil = new OutilCrayon(this);
+		System.out.println(2);
+	}
+
+}

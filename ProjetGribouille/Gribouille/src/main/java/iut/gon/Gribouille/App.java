@@ -1,6 +1,9 @@
 package iut.gon.Gribouille;
 
 import javafx.application.Application;
+import javafx.event.Event;
+import javafx.event.EventType;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -12,6 +15,11 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+import iut.gon.Gribouille.controleurs.Controleur;
+import iut.gon.Gribouille.controleurs.CouleursControleur;
+import iut.gon.Gribouille.controleurs.DessinControleur;
+import iut.gon.Gribouille.controleurs.MenusControleur;
+import iut.gon.Gribouille.controleurs.StatutControleur;
 import iut.gon.Gribouille.modele.Dessin;
 
 /**
@@ -23,24 +31,24 @@ public class App extends Application {
     private static Scene scene;
     private Canvas canvas;
     private Pane pane;
+    public MenusControleur menusControleur;
+	public DessinControleur dessinControleur;
+	public StatutControleur statutControleur;
+	public CouleursControleur couleursControleur;
 
     @Override
     public void start(Stage stage) throws IOException {
     	
     	Dessin dessin = new Dessin();
-    	FXMLLoader loader = new FXMLLoader(CadreGribouilleController.class.getResource("CadreGribouille.fxml"));
-    	CadreGribouilleController cgc = new CadreGribouilleController(dessin);
-    	loader.setController(cgc);
+    	FXMLLoader loader = new FXMLLoader(App.class.getResource("CadreGribouille.fxml"));
+    	
         scene = new Scene(loader.load());
         stage.setScene(scene);
+        Controleur controleur = loader.getController();
+        
         stage.titleProperty().bind(dessin.nomDuFichierProperty());
         stage.show();
-        stage.setOnCloseRequest( event-> {
-        	Dialogues d = new Dialogues();
-        	if (d.confirmation() == false) {
-        		event.consume();
-        	}
-        });
+        	controleur.onQuitter(stage);
         
     }
     
@@ -70,8 +78,7 @@ public class App extends Application {
         return fxmlLoader.load();
     }
     public void extraitIDs(Scene scene) {
-    	canvas = (Canvas) scene.lookup("Canvas");
-    	
+    
     	
     }
     
