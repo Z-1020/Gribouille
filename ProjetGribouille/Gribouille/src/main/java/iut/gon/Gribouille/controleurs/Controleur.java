@@ -23,6 +23,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 public class Controleur implements Initializable {
@@ -155,5 +156,19 @@ public class Controleur implements Initializable {
 		
 		}
 	}
+	
+	public void sauvegarder() {
+		FileChooser sauvegarde = new FileChooser();
+		sauvegarde.setTitle("sauvegarde");
+		menusController.sauvegarder.setOnAction( event ->{
+			dessin.fichier = sauvegarde.showSaveDialog(null);
+			dessin.sauveSous(dessin.fichier.getAbsolutePath());
+			dessin.setNomDuFichier(dessin.fichier.getAbsolutePath());
+			System.out.println(dessin.fichier.getAbsolutePath());
+			
+			
+		});
+	}
+	
 
 }

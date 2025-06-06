@@ -10,6 +10,8 @@ import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 public class MenusControleur implements Initializable {
@@ -117,5 +119,11 @@ public class MenusControleur implements Initializable {
 	public void onQuitte(Stage stage) {
 		this.controleur.onQuitter(stage);
 	}
+	
+	public void sauvegarder() {
+		controleur.sauvegarder();
+	}
+	
+	
 
 }
