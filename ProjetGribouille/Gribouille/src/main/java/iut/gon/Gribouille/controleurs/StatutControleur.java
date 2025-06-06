@@ -30,6 +30,7 @@ public class StatutControleur implements Initializable{
 	}
 	public void setStatutControleur(Controleur ctl) {
 		this.controleur = ctl;
+		outil.textProperty().bind(controleur.menusController.menuGroup.selectedToggleProperty().asString());
 	}
 
 }

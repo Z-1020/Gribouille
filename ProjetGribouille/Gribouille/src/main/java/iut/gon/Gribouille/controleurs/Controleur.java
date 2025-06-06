@@ -132,5 +132,14 @@ public class Controleur implements Initializable {
     	statutController.labelX.textProperty().bind(precY.asString());
     	
 	}
+	
+	public void onEtoile(){
+		this.outil = new OutilEtoile(this);
+		System.out.println(1);
+	}
+	public void onCrayon() {
+		this.outil = new OutilCrayon(this);
+		System.out.println(2);
+	}
 
 }
