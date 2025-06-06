@@ -69,7 +69,17 @@ public class MenusControleur implements Initializable {
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-
+		menuGroup.selectedToggleProperty().addListener((obs, ancienne, nouvelle)->{
+			if(crayon.isSelected()) {
+				controleur.onCrayon();
+			}
+			else {
+				controleur.onEtoile();
+			}
+	
+		});
+		
+		
 	}
 	public void setMenusControleur(Controleur ctl) {
 		controleur = ctl;
