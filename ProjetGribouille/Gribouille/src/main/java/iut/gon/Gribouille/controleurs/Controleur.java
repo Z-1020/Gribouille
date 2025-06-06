@@ -170,5 +170,13 @@ public class Controleur implements Initializable {
 		});
 	}
 	
+	public void charger() {
+		FileChooser ouvrir = new FileChooser();
+		menusController.charger.setOnAction(event->{
+			dessin.fichier = ouvrir.showOpenDialog(null);
+			dessin.charge(dessin.fichier.getAbsolutePath());
+		});
+	}
+	
 
 }

@@ -52,6 +52,7 @@ public class App extends Application {
         	controleur.onKeyPressed(event.getText());
         });
         controleur.sauvegarder();
+        controleur.charger();
         stage.show();
         	controleur.onQuitter(stage);
         
